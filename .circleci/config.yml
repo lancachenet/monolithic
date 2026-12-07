@@ -40,6 +40,10 @@ jobs:
             # Don't forget path!
             export PATH=$PATH:~/bin
             ./run-tests.sh --circleci --keepimage
+            docker run --rm --network none --memory 128m --cpus 1 --pids-limit 32 \
+              --tmpfs /data:rw,nosuid,nodev,size=8m --tmpfs /data/cache:rw,nosuid,nodev,size=8m \
+              -v "$PWD/tests/permissions-check.sh:/permissions-check.sh:ro" \
+              --entrypoint /bin/bash lancachenet/monolithic:goss-test /permissions-check.sh
       - run:
           name: Save docker image
           command: |
